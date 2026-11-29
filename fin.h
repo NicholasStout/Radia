@@ -5,8 +5,9 @@
 #include <QtWidgets>
 #include "finrender.h"
 #include "ipopulator.h"
+#include "iEventHandler.h"
 
-class Fin : public QWidget
+class Fin : public QWidget, public iEventHandler
 {
     Q_OBJECT
 public:

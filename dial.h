@@ -8,15 +8,15 @@
 #include "iDial.h"
 #include "iEventHandler.h"
 
-class Dial : public QWidget, IDial
+class Dial : public QWidget, public IDial, public iEventHandler
 {
     Q_OBJECT
 public:
-    void setBoundaryAngles(float start, float stop);
+    void setBoundaryAngles(float start, float stop) override;
     explicit Dial(IPopulator * pop, QWidget *parent = nullptr, QRect * size = nullptr);
     void setPopulator(IPopulator *newPopulator);
-    bool handleEvent(QInputEvent *e) ;
-    void createFins(Controller &c);
+    bool handleEvent(QInputEvent *e) override;
+    void createFins(Controller &c) override;
 
 public slots:
     void updateFins(Controller *c);

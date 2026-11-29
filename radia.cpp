@@ -50,11 +50,11 @@ Radia::Radia(QWidget *parent) :
     upper->createFins(*con);
     QObject::connect(con, &Controller::updatePinned, upper, &Dial::updateFins);
 
-     PinnedPopulator * pin = new PinnedPopulator(db, this);
-     lower = new Dial(pin, this, &start);
-     l->setLowerDial(lower);
-     lower->createFins(*con);
-     QObject::connect(con, &Controller::updatePinned, lower, &Dial::updateFins);
+    PinnedPopulator * pin = new PinnedPopulator(db, this);
+    lower = new Dial(pin, this, &start);
+    l->setLowerDial(lower);
+    lower->createFins(*con);
+    QObject::connect(con, &Controller::updatePinned, lower, &Dial::updateFins);
 }
 
 void Radia::changeEvent(QEvent * event)

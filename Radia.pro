@@ -65,6 +65,8 @@ FORMS += \
         radia.ui
 
 #QMAKE_CXXFLAGS += -fsanitize=address -fno-omit-frame-pointer
+QMAKE_CXXFLAGS += -frtti
+
 #QMAKE_LFLAGS += -fsanitize=address
 
 # Default rules for deployment.

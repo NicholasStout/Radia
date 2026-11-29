@@ -10,11 +10,10 @@ void radia_layout::addItem(QLayoutItem *item)
 
 void radia_layout::setGeometry(const QRect &r)
 {
+    //qDebug() << r;
     QLayout::setGeometry(r);
-    for (int i = 0; i < count(); ++i)
-    {
-        itemAt(i)->setGeometry(r);
-    }
+    setDialGeom();
+    setFaceGeom();
 
 }
 
@@ -40,7 +39,7 @@ bool radia_layout::handleEvent(QInputEvent *e)
     bool ret = false;
     for (auto it = itemList.begin(); it != itemList.end(); ++it)
     {
-        Dial* d = static_cast<Dial*>((*it)->widget());
+        iEventHandler* d = dynamic_cast<iEventHandler*>((*it)->widget());
         if(d->handleEvent(e))
         {
             ret = true;
@@ -54,7 +53,7 @@ void radia_layout::setUpperDial(Dial *d)
     d->setBoundaryAngles(15, 165);
     d->installEventFilter(parent());
     QLayout::addWidget(d);
-
+    upper = d;
 }
 
 void radia_layout::setLowerDial(Dial *d)
@@ -62,16 +61,45 @@ void radia_layout::setLowerDial(Dial *d)
     d->setBoundaryAngles(-165, -15);
     d->installEventFilter(parent());
     QLayout::addWidget(d);
+    lower = d;
 }
 
 void radia_layout::setFace(Face *f)
 {
-    QRect faceGeom(0,0,geometry().width()/2, geometry().height()/2);
+    //QRect faceGeom(0,0,geometry().width()/1, geometry().height()/1);
+    //qDebug() << faceGeom;
     //faceGeom.setWidth(faceGeom.width()/2);
     //faceGeom.setHeight(faceGeom.height()/2);
-    f->setGeometry(faceGeom);
+    //f->setGeometry(faceGeom);
     f->show();
+    f->update();
+    face = f;
     addWidget(f);
+}
+
+void radia_layout::setDialGeom()
+{
+    if (upper)
+    {
+        upper->setGeometry(geometry());
+    }
+    if (lower)
+    {
+        lower->setGeometry(geometry());
+    }
+}
+
+void radia_layout::setFaceGeom()
+{
+    if(!face)
+    {
+        return;
+    }
+    int w = geometry().width();
+    int h = geometry().height();
+    QRect faceGeom(w/4,h/4,w/2, h/2);
+    //qDebug() << faceGeom;
+    face->setGeometry(faceGeom);
 }
 
 int radia_layout::count() const

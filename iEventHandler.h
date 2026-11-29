@@ -7,7 +7,7 @@ class iEventHandler
 {
 public:
     virtual ~iEventHandler() = default;
-    virtual bool handleEvent(QInputEvent *e);
+    virtual bool handleEvent(QInputEvent *e) =0;
 };
 
 #endif // IEVENTHANDLER_H
