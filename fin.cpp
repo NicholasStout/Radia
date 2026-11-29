@@ -11,6 +11,16 @@ int Fin::x = 0;
 int Fin::y = 0;
 float Fin::grab_angle = 0;
 
+FinDetails Fin::getFinDetails() const
+{
+    return det;
+}
+
+void Fin::setFinDetails(const FinDetails &newDet)
+{
+    det = newDet;
+}
+
 Fin::Fin(QWidget *parent, FinDetails fd, FinRender *fr)
  : QWidget(parent)
 {
@@ -31,23 +41,17 @@ Fin::Fin(QWidget *parent, FinDetails fd, FinRender *fr)
 void Fin::paintEvent(QPaintEvent *)
 {
     make_path();
-    //qDebug() << rend->getAngle();
     QPainter painter(this);
     painter.setRenderHint(QPainter::Antialiasing);
     QColor c(127, 0, 127);
-    //painter.setPen(Qt::NoPen);
+    painter.setPen(Qt::NoPen);
     painter.setBrush(c);
     painter.drawPath(center);
-    //QRectF source(0.0, 0.0, 64, 64);
     QRectF target = center_img(det.ico);
     circle = QPainterPath();
     circle.arcTo(target, 0, 360);
     painter.setClipPath(circle);
-    //qDebug() << det.ico;
     det.ico.paint(&painter, target.toRect());
-    //QString ang_string;
-    //ang_string.setNum(loc_angle);
-    //painter.drawText(target, Qt::AlignCenter, ang_string);
     painter.end();
 }
 
@@ -72,7 +76,7 @@ QRectF Fin::center_img(QIcon img)
     int centeredx = ((res+x)/2)-(size.width()/2);
     int centeredy = ((res+y)/2)-(size.height()/2);
     int i_x = int (r*cos(-rad)+centeredx); //move from radial to cartesian and adjust for placement
-    int i_y = int (r*sin(-rad)+centeredy); //also ajust for finding the upper left corner
+    int i_y = int (r*sin(-rad)+centeredy); //also adjust for finding the upper left corner
     QRectF ret(i_x,i_y,size.width(),size.height());
     return ret;
 }
@@ -99,7 +103,6 @@ Fin::~Fin(){
 
 bool Fin::handleEvent(QInputEvent *e)
 {
-    //qDebug() << "fin";
     switch (e->type())
     {
     case QEvent::MouseButtonPress:
@@ -137,6 +140,8 @@ bool Fin::mousePress(QMouseEvent *event)
     else if (event->button() == Qt::RightButton)
     {
         QPointF p(event->pos().x(), event->pos().y());
+        qDebug() << center.boundingRect();
+        qDebug() << p;
 
         if (center.contains(p))
         {
@@ -180,7 +185,7 @@ bool Fin::mouseRelease(QMouseEvent *event)
     {
         if (rightClicked)
         {
-            qDebug() << "RightClicked";
+            qDebug() << "RightReleased";
             rightClicked = false;
             //startProgram();
             emit TogglePin(det);

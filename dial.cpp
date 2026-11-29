@@ -1,6 +1,5 @@
 #include "dial.h"
 #include "dial_layout.h"
-#include "filehandler.h"
 
 void Dial::setBoundaryAngles(float start, float stop)
 {
@@ -17,6 +16,7 @@ Dial::Dial(IPopulator * pop, QWidget *parent, QRect *size)
     l = new Dial_Layout(this, &fr);
     l->setGeometry(*size);
     setLayout(l);
+    QObject::connect(&fr, &FinRender::redraw, l, &Dial_Layout::redraw);
     //createFins();
 }
 
@@ -27,7 +27,6 @@ void Dial::setPopulator(IPopulator *newPopulator)
 
 bool Dial::handleEvent(QInputEvent *e)
 {
-    //qDebug() << grab;
     bool ret = false;
     if (l->handleEvent(e))
     {
@@ -37,7 +36,7 @@ bool Dial::handleEvent(QInputEvent *e)
         case QEvent::MouseButtonPress:
             grab = true;
             angle = calcAngle(static_cast<QMouseEvent *>(e)->pos(), 500);
-            l->grabAngle = angle;
+            l->setGrabAngle(angle);
             //l->setAngle(static_cast<QMouseEvent *>(e)->pos());
             break;
         case QEvent::MouseButtonRelease:
@@ -70,4 +69,42 @@ void Dial::createFins(Controller &c)
         f->hide();
         l->addFin(f);
     }
+    l->loadVisible();
+}
+
+void Dial::updateFins(Controller * c)
+{
+    QList<FinDetails> finList = populator->populateList();
+    int i = 0;
+    QLayoutItem * item = l->itemAt(i);
+    while(item != nullptr)
+    {
+        Fin *f = static_cast<Fin*>(item->widget());
+        int index = finList.indexOf(f->getFinDetails());
+        qDebug() << index;
+        if(index > -1)
+        {
+            finList.remove(index);
+        }
+        else
+        {
+            f = static_cast<Fin*>(l->takeAt(i)->widget());
+            f->hide();
+            delete f;
+        }
+        i++;
+        item = l->itemAt(i);
+    }
+    QListIterator<FinDetails> it(finList);
+    while(it.hasNext()) {
+        FinDetails deetz = it.next();
+        Fin * f = new Fin(this, deetz, &fr);
+        f->installEventFilter(parent());
+        QObject::connect(f, &Fin::finSelected, c, &Controller::launchProgram);
+        QObject::connect(f, &Fin::TogglePin, c, &Controller::togglePin);
+        f->hide();
+        l->addFin(f);
+    }
+    l->loadVisible();
+    l->redraw();
 }

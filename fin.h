@@ -5,8 +5,9 @@
 #include <QtWidgets>
 #include "finrender.h"
 #include "ipopulator.h"
+#include "iEventHandler.h"
 
-class Fin : public QWidget
+class Fin : public QWidget, public iEventHandler
 {
     Q_OBJECT
 public:
@@ -51,6 +52,9 @@ public:
     ~Fin();
 
     void showUp();
+    FinDetails getFinDetails() const;
+    void setFinDetails(const FinDetails &newDet);
+
 signals:
     void finSelected(FinDetails det);
     void TogglePin(FinDetails det);

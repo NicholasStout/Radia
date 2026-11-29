@@ -30,9 +30,9 @@ SOURCES += \
     database.cpp \
     dial.cpp \
     dial_layout.cpp \
+    face.cpp \
     filehandler.cpp \
     finrender.cpp \
-    input_handler.cpp \
         main.cpp \
     pinnedpopulator.cpp \
     popularitypopulator.cpp \
@@ -47,9 +47,11 @@ HEADERS += \
     database.h \
     dial.h \
     dial_layout.h \
+    face.h \
     filehandler.h \
     finrender.h \
-    input_handler.h \
+    iDial.h \
+    iEventHandler.h \
     ipopulator.h \
     pinnedpopulator.h \
     popularitypopulator.h \
@@ -63,6 +65,8 @@ FORMS += \
         radia.ui
 
 #QMAKE_CXXFLAGS += -fsanitize=address -fno-omit-frame-pointer
+QMAKE_CXXFLAGS += -frtti
+
 #QMAKE_LFLAGS += -fsanitize=address
 
 # Default rules for deployment.
