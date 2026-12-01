@@ -3,9 +3,11 @@
 
 #include <QWidget>
 #include <QtWidgets>
-#include "finrender.h"
-#include "ipopulator.h"
-#include "iEventHandler.h"
+#include "fins/finrender.h"
+#include "populators/ipopulator.h"
+#include "shared/iEventHandler.h"
+
+class FinRender;
 
 class Fin : public QWidget, public iEventHandler
 {
@@ -40,7 +42,7 @@ public:
     QObject* m;
     QString com;
 
-    bool handleEvent(QInputEvent *e);
+    bool handleEvent(QInputEvent *e) override;
 
     bool mousePress(QMouseEvent *event);
     bool mouseRelease(QMouseEvent *event);

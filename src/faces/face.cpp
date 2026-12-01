@@ -1,5 +1,9 @@
 #include "face.h"
 #include "QDateTime"
+#include <QInputEvent>
+#include <QPainter>
+#include <QPainterPath>
+#include <QTimer>
 
 Face::Face(QWidget *parent)
     : QWidget{parent}

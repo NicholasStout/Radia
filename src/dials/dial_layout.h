@@ -4,18 +4,16 @@
 #include <QLayout>
 #include <QWidget>
 #include <QList>
-#include <QEvent>
-#include <QtSvg/QSvgRenderer>
-#include "fin.h"
-#include "finrender.h"
+//#include <QtSvg/QSvgRenderer>
+
+class QInputEvent;
+class Fin;
+class FinRender;
 
 class Dial_Layout : public QLayout
 {
 //    Q_OBJECT
 public:
-    //float angle;
-    //float grabAngle;
-    //float finAngle;
     bool grab;
 
 
@@ -40,7 +38,7 @@ public:
     bool handleEvent(QInputEvent *e);
     void setGrabAngle(float newGrabAngle);
     void setupEffect();
-    void updateList(QList<FinDetails> newList);
+    //void updateList(QList<FinDetails> newList);
     //~Dial_Layout();
 public slots:
     void redraw();

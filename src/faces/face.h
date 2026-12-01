@@ -2,11 +2,13 @@
 #define FACE_H
 
 #include <QWidget>
-#include <QInputEvent>
-#include <QPainter>
-#include <QPainterPath>
-#include "iEventHandler.h"
-#include "qtimer.h"
+#include "shared/iEventHandler.h"
+
+
+class QPaintEvent;
+class QInputEvent;
+class QTimer;
+
 
 class Face : public QWidget, public iEventHandler
 {

@@ -1,4 +1,6 @@
 #include "radia_layout.h"
+#include "dials/dial.h"
+#include "faces/face.h"
 
 radia_layout::radia_layout(QWidget *parent) : QLayout{parent} {
 }

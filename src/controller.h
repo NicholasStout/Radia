@@ -2,8 +2,9 @@
 #define CONTROLLER_H
 
 #include <QObject>
-#include "ipopulator.h"
-#include "database.h"
+#include "populators/ipopulator.h"
+
+class Database;
 
 class Controller : public QObject
 {

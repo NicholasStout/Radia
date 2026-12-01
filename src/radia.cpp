@@ -1,7 +1,12 @@
 #include "radia.h"
-#include "pinnedpopulator.h"
-#include "popularitypopulator.h"
-#include "face.h"
+#include "faces/face.h"
+#include "dials/dial.h"
+#include "radia_layout.h"
+#include "populators/database.h"
+#include "controller.h"
+#include "populators/filehandler.h"
+#include "populators/pinnedpopulator.h"
+#include "populators/popularitypopulator.h"
 
 /*
  * This class sets up the layouts and handles overarching commands and events

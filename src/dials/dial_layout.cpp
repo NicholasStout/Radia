@@ -1,5 +1,8 @@
 #include <cstdlib>
 #include "dial_layout.h"
+#include <QEvent>
+#include "fins/fin.h"
+#include "fins/finrender.h"
 
 
 /* Sublayout to handle the dials on the top and bottom of the UI

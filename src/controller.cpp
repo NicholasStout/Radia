@@ -1,5 +1,6 @@
 #include "controller.h"
 #include "qapplication.h"
+#include "populators/database.h"
 
 Controller::Controller(Database *d, QObject *parent)
     : QObject{parent}

@@ -1,5 +1,8 @@
 #include "dial.h"
 #include "dial_layout.h"
+#include "controller.h"
+#include "populators/ipopulator.h"
+#include "fins/fin.h"
 
 void Dial::setBoundaryAngles(float start, float stop)
 {

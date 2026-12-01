@@ -3,7 +3,9 @@
 
 #include <QObject>
 #include "ipopulator.h"
-#include "database.h"
+
+
+class Database;
 
 class PinnedPopulator : public QObject, public IPopulator
 {

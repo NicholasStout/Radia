@@ -3,7 +3,8 @@
 
 #include <QObject>
 #include "ipopulator.h"
-#include "database.h"
+
+class Database;
 
 class PopularityPopulator : public QObject, public IPopulator
 {

@@ -1,6 +1,8 @@
 #ifndef IDIAL_H
 #define IDIAL_H
 
+//Very possible this will be deleted soon
+
 #include "controller.h"
 
 class IDial

@@ -1,4 +1,5 @@
 #include "popularitypopulator.h"
+#include "database.h"
 
 PopularityPopulator::PopularityPopulator(Database *d, QObject *parent)
     : QObject{parent}

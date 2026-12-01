@@ -1,16 +1,16 @@
 #ifndef RADIA_H
 #define RADIA_H
-//#include "model.h"
-//#include "fin.h"
 #include <QMainWindow>
 #include <QtWidgets>
-#include "dial.h"
-#include "radia_layout.h"
-#include "database.h"
-#include "controller.h"
-#include "filehandler.h"
-#include "iDial.h"
 
+
+class QPainter;
+class radia_layout;
+class Dial;
+class Face;
+class Database;
+class FileHandler;
+class Controller;
 
 
 namespace Ui {
@@ -24,15 +24,11 @@ class Radia : public QWidget
 public:
     QRect container;
     QPainter * painter;
-    //Fin f;
     radia_layout *l;
     Dial *upper;
     Dial *lower;
-    //Model * m;
 
     explicit Radia(QWidget *parent = nullptr);
-    void setUpDials(IDial d, Controller c);
-    void begin_state(std::string * img, std::string * name);
     void changeEvent(QEvent *) override;
     bool eventFilter(QObject *object, QEvent *event) override;
     ~Radia();

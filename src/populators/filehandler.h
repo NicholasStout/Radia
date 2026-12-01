@@ -4,7 +4,8 @@
 #include <QObject>
 #include <QMap>
 #include "ipopulator.h"
-#include "database.h"
+
+class Database;
 
 class FileHandler : public QObject
 {

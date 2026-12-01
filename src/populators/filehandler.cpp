@@ -5,7 +5,7 @@
 #include <QFileInfo>
 #include <QFileSystemWatcher>
 #include <QDebug>
-#include "ipopulator.h"
+#include "database.h"
 
 QString base_uri = "/usr/share/applications/";
 FileHandler::FileHandler(Database *data, QObject *parent) : QObject(parent){

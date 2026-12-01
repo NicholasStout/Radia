@@ -1,4 +1,5 @@
 #include "pinnedpopulator.h"
+#include "database.h"
 
 PinnedPopulator::PinnedPopulator(Database *d, QObject *parent) : QObject{parent}
 {

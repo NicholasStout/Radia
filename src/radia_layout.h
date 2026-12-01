@@ -4,9 +4,10 @@
 #include <QLayout>
 #include <QObject>
 #include <QWidget>
-#include "dial.h"
-#include "face.h"
-#include "iEventHandler.h"
+#include "shared/iEventHandler.h"
+
+class Dial;
+class Face;
 
 
 class radia_layout : public QLayout, public iEventHandler

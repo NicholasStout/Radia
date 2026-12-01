@@ -2,11 +2,15 @@
 #define DIAL_H
 
 #include <QWidget>
-#include "dial_layout.h"
-#include "ipopulator.h"
-#include "controller.h"
 #include "iDial.h"
-#include "iEventHandler.h"
+#include "shared/iEventHandler.h"
+#include "fins/finrender.h"
+
+class Controller;
+class IPopulator;
+class Dial_Layout;
+class QRect;
+class QInputEvent;
 
 class Dial : public QWidget, public IDial, public iEventHandler
 {
