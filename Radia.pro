@@ -8,7 +8,7 @@ QT       += core gui
 QT += svg
 QT += sql
 greaterThan(QT_MAJOR_VERSION, 4): QT += widgets
-
+INCLUDEPATH += $$PWD/src
 TARGET = Radia
 TEMPLATE = app
 
@@ -26,40 +26,38 @@ DEFINES += QT_DEPRECATED_WARNINGS
 CONFIG += c++11
 
 SOURCES += \
-    controller.cpp \
-    database.cpp \
-    dial.cpp \
-    dial_layout.cpp \
-    face.cpp \
-    filehandler.cpp \
-    finrender.cpp \
-        main.cpp \
-    pinnedpopulator.cpp \
-    popularitypopulator.cpp \
-        radia.cpp \
-    model.cpp \
-    fin.cpp \
-    radia_layout.cpp \
-    test_populator.cpp
+    src/controller.cpp \
+    src/dials/dial.cpp \
+    src/dials/dial_layout.cpp \
+    src/faces/face.cpp \
+    src/fins/fin.cpp \
+    src/fins/finrender.cpp \
+    src/main.cpp \
+    src/populators/database.cpp \
+    src/populators/filehandler.cpp \
+    src/populators/pinnedpopulator.cpp \
+    src/populators/popularitypopulator.cpp \
+    src/populators/test_populator.cpp \
+    src/radia.cpp \
+    src/radia_layout.cpp
 
 HEADERS += \
-    controller.h \
-    database.h \
-    dial.h \
-    dial_layout.h \
-    face.h \
-    filehandler.h \
-    finrender.h \
-    iDial.h \
-    iEventHandler.h \
-    ipopulator.h \
-    pinnedpopulator.h \
-    popularitypopulator.h \
-        radia.h \
-    model.h \
-    fin.h \
-    radia_layout.h \
-    test_populator.h
+    src/controller.h \
+    src/dials/dial.h \
+    src/dials/dial_layout.h \
+    src/dials/iDial.h \
+    src/faces/face.h \
+    src/fins/fin.h \
+    src/fins/finrender.h \
+    src/populators/database.h \
+    src/populators/filehandler.h \
+    src/populators/ipopulator.h \
+    src/populators/pinnedpopulator.h \
+    src/populators/popularitypopulator.h \
+    src/populators/test_populator.h \
+    src/radia.h \
+    src/radia_layout.h \
+    src/shared/iEventHandler.h
 
 FORMS += \
         radia.ui
